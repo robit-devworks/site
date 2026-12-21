@@ -66,6 +66,7 @@
   .about { color: var(--sub); font-size: 14px; margin: 0 0 12px; }
   @media (max-width: 520px) { .play { display: none; } .game img { width: 64px; height: 64px; } .name { font-size: 18px; } }
   .stats { margin: 12px 0 0; color: var(--sub); font-size: 14px; }
+  .stats span { display: inline-block; margin: 0 8px; }
   .stats b { color: var(--gold); font-weight: normal; font-size: 18px; }
   .sort { margin: 0 0 12px; color: var(--sub); font-size: 13px; display: flex; align-items: center; gap: 6px; }
   .sort button { font: inherit; font-size: 13px; padding: 4px 10px; background: var(--card); color: var(--sub); border: 2px solid var(--line); cursor: pointer; }
@@ -205,7 +206,12 @@
   function draw() {
     if (!D) return;
     var site = D.site || {};
-    if (typeof site.u === 'number') { var el = document.getElementById('stats'); el.innerHTML = 'これまでの訪問者 <b>' + fmt(site.u) + '</b> 人'; el.hidden = false; }
+    // 上の行：訪問者数と、全部のゲームの遊ばれた回数の合計（調整中のゲームも入れる・2026-12-21・本人）
+    var tot = 0, parts = [];
+    cards.forEach(function (a) { var v = (D[a.dataset.gc] || {}).p; if (typeof v === 'number' && v > 0) tot += v; });
+    if (typeof site.u === 'number') parts.push('<span>これまでの訪問者 <b>' + fmt(site.u) + '</b> 人</span>');
+    if (tot > 0) parts.push('<span>全ゲームの累計プレイ <b>' + fmt(tot) + '</b> 回</span>');
+    if (parts.length) { var el = document.getElementById('stats'); el.innerHTML = parts.join(''); el.hidden = false; }
     var list = cards.map(function (a, i) {
       var v = a.hasAttribute('data-wip') ? null : (D[a.dataset.gc] || {})[mode];
       return { a: a, n: typeof v === 'number' && v >= 0 ? v : -1, i: i };
