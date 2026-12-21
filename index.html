@@ -9,8 +9,12 @@
 <meta property="og:description" content="個人開発者 ROBIT が作ったブラウザゲームの一覧。どれも無料で、すぐ遊べます。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://robit-devworks.com/">
+<meta property="og:image" content="https://robit-devworks.com/img/robit.png">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
@@ -37,6 +41,8 @@
   .wrap { max-width: 960px; margin: 0 auto; padding: 32px 16px 48px; }
   header { text-align: center; margin-bottom: 28px; }
   .logo { font-size: 44px; letter-spacing: .12em; margin: 0; color: var(--gold); text-shadow: 3px 3px 0 #7a4b00; }
+  .logo { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .me { width: 52px; height: 52px; image-rendering: pixelated; border: 3px solid var(--gold); box-shadow: 3px 3px 0 #7a4b00; }
   .tag { margin: 6px 0 0; color: var(--sub); font-size: 15px; }
   .free { display: inline-block; margin-top: 14px; padding: 4px 12px; border: 2px solid var(--gold); color: var(--gold); font-size: 14px; }
   .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
@@ -79,7 +85,7 @@
 <body>
 <div class="wrap">
   <header>
-    <h1 class="logo">ROBIT</h1>
+    <h1 class="logo"><img class="me" src="img/apple-touch-icon.png" alt="" width="52" height="52">ROBIT</h1>
     <p class="tag">個人開発のゲームを作っています</p>
     <span class="free">▶ どれも無料・ブラウザですぐ遊べる</span>
     <p class="stats" id="stats" hidden></p>
