@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROBIT について｜ROBIT</title>
+<meta name="description" content="ブラウザゲームを作っている個人開発者 ROBIT の紹介。作っているゲーム、大切にしていること、発信している場所。">
+<meta property="og:title" content="ROBIT について｜ROBIT">
+<meta property="og:description" content="ブラウザゲームを作っている個人開発者 ROBIT の紹介。作っているゲーム、大切にしていること、発信している場所。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robit-devworks.com/about.html">
+<meta property="og:image" content="https://robit-devworks.com/img/robit.png">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://robit-devworks.com/about.html">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png?v=2">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+<script>
+  // 数える：GoatCounter（robit）。公開サイトだけ・開発者とテスターの端末は数えない（index.html と同じ）
+  (function () {
+    if (location.hostname !== 'robit-devworks.com') return;
+    try { if (localStorage.getItem('skipgc') === 't' || localStorage.getItem('destroy-go-dev') === '1' || localStorage.getItem('destroy-go-tester') === '1') return; } catch (e) {}
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.setAttribute('data-goatcounter', 'https://robit.goatcounter.com/count');
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="./">← ROBIT のゲーム一覧</a></nav>
+  <article>
+    <h1>ROBIT について</h1>
+    <h2>ROBIT とは</h2>
+    <p>ROBIT（ロビット）は、ひとりでゲームを作っている個人開発者です。スマホやパソコンのブラウザで、アプリを入れずにすぐ遊べる小さなゲームを作っています。どのゲームも無料です。</p>
+    <h2>作っているゲーム</h2>
+    <p>「こういう場面、あるある」と思わず笑ってしまうバカゲーと、昔からある遊びに一工夫を足したゲームが中心です。</p>
+    <ul><li><a href="games/keepyuppy.html">リフティングの達人</a>：落ちてくるボールをけり上げる。ボールがどんどん変なものになる</li><li><a href="games/mekuritai.html">メクリタイ！</a>：天使か死神か、カードを絞ってめくる運ゲー</li><li><a href="games/suwaritai.html">スワリタイ！</a>：電車で降りる人を見極めて座る</li><li><a href="games/oikoshitai.html">オイコシタイ！</a>：夜道で前の人を、怖がらせずに追いこす</li><li><a href="games/destroy-go.html">デストロイ碁</a>：石を取るとド派手に壊れる囲碁</li><li><a href="games/burafugo.html">ブラフ豪</a>：大富豪に「伏せて出す」を足したカードゲーム（調整中）</li></ul>
+    <h2>大切にしていること</h2>
+    <ul><li><b>すぐ遊べること</b>：インストールも会員登録もいらず、URL を開けばすぐ遊べる</li><li><b>個人情報を集めないこと</b>：名前やメールアドレスは聞きません。記録の引き継ぎも、ランダムな引き継ぎコードだけで行います（くわしくは<a href="privacy.html">プライバシーポリシー</a>）</li><li><b>遊んだ人の声を聞くこと</b>：ゲームの中のアンケートや、X に届いた感想をもとに、公開したあとも直し続けています</li></ul>
+    <h2>作り方</h2>
+    <p>ゲームはどれも HTML と JavaScript で作り、GitHub Pages で公開しています。ランキングや対戦には Firebase を使っています。AI（Claude）に相談しながら、企画からテスト・公開までをひとりで進めています。その様子は Zenn の開発記にまとめています。</p>
+    <h2>発信している場所</h2>
+    <ul><li><a href="https://x.com/ROBITdesuyo">𝕏 @ROBITdesuyo</a>：新しいゲームやアップデートのお知らせ</li><li><a href="https://www.youtube.com/@futarigurashi_games">YouTube</a>：ゲームの紹介動画や実況</li><li><a href="https://zenn.dev/robit">Zenn</a>：開発記（デストロイ碁を作った話など）</li></ul>
+    <h2>実況・配信について</h2>
+    <p>ROBIT のゲームは、実況・配信をしていただいて大丈夫です（収益化も OK）。ゲームの名前のハッシュタグ（たとえば #メクリタイ）をつけてもらえると、見に行けるのでうれしいです。</p>
+  </article>
+  <footer>
+    <a href="./">ゲーム一覧</a>　<a href="about.html">ROBIT について</a>　<a href="contact.html">お問い合わせ</a>　<a href="privacy.html">プライバシーポリシー</a>
+    <p>© 2026 ROBIT</p>
+  </footer>
+</div>
+</body>
+</html>
