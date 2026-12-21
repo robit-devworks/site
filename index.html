@@ -14,6 +14,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<script>var SITE_GC = 'robit';</script>
+<script>
+  // 数える：GoatCounter（https://robit.goatcounter.com・2026-12-21・本人）。公開サイトだけ。開発者・テスターの端末は数えない。Cookie なし・個人は分からない
+  (function () {
+    if (location.hostname !== 'robit-devworks.com') return;
+    try { if (localStorage.getItem('destroy-go-dev') === '1' || localStorage.getItem('destroy-go-tester') === '1' || /[?&](tester=1|test)\b/.test(location.search)) { localStorage.setItem('skipgc', 't'); return; } } catch (e) {}
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.setAttribute('data-goatcounter', 'https://' + SITE_GC + '.goatcounter.com/count');
+    document.head.appendChild(s);
+  })();
+</script>
 <style>
   :root { --bg: #14121f; --card: #221f33; --line: #3a3552; --text: #f2eee6; --sub: #b9b2c9; --gold: #ffd84d; }
   * { box-sizing: border-box; }
@@ -50,6 +61,18 @@
   .links a:hover { border-color: var(--gold); }
   .about { color: var(--sub); font-size: 14px; margin: 0 0 12px; }
   @media (max-width: 520px) { .play { display: none; } .game img { width: 64px; height: 64px; } .name { font-size: 18px; } }
+  .stats { margin: 12px 0 0; color: var(--sub); font-size: 14px; }
+  .stats b { color: var(--gold); font-weight: normal; font-size: 18px; }
+  .sort { margin: 0 0 12px; color: var(--sub); font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  .sort button { font: inherit; font-size: 13px; padding: 4px 10px; background: var(--card); color: var(--sub); border: 2px solid var(--line); cursor: pointer; }
+  .sort button.on { color: #3a2400; background: var(--gold); border-color: var(--gold); }
+  .wip { position: absolute; top: -9px; right: 10px; background: #6b6680; color: #fff; font-size: 12px; padding: 1px 8px; }
+  .game[data-wip] { opacity: .75; }
+  .cnt { margin: 6px 0 0; font-size: 12px; color: var(--gold); }
+  .cnt:empty { display: none; }
+  .rank { position: absolute; top: -10px; left: -8px; min-width: 28px; height: 28px; padding: 0 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; background: var(--line); color: var(--text); border: 2px solid var(--bg); }
+  .rank.r1 { background: #ffd84d; color: #3a2400; } .rank.r2 { background: #d6dbe6; color: #222; } .rank.r3 { background: #d08a4e; color: #2a1400; }
+  footer a { color: var(--sub); }
   footer { margin-top: 48px; text-align: center; color: var(--sub); font-size: 12px; }
 </style>
 </head>
@@ -59,67 +82,76 @@
     <h1 class="logo">ROBIT</h1>
     <p class="tag">個人開発のゲームを作っています</p>
     <span class="free">▶ どれも無料・ブラウザですぐ遊べる</span>
+    <p class="stats" id="stats" hidden></p>
   </header>
 
   <main>
-    <div class="grid">
-      <a class="game" href="https://games.robit-devworks.com/keepyuppy/?ref=site">
+    <div class="sort" id="sort" hidden>🏆 人気順　<button data-m="p">遊ばれた回数</button><button data-m="u">遊んだ人数</button></div>
+    <div class="grid" id="grid">
+      <a class="game" data-gc="keepyuppy" href="https://games.robit-devworks.com/keepyuppy/?ref=site">
         <span class="new">NEW</span>
         <img src="img/keepyuppy.png" alt="">
         <div class="info">
           <p class="name">リフティングの達人</p>
           <p class="desc">落ちてくるボールをタップしてけり上げる。スイカ、ブーメラン、惑星…と、ボールがどんどん変わる。</p>
           <div class="chips"><span class="chip">バカゲー</span><span class="chip">ランキング</span></div>
+          <p class="cnt"></p>
         </div>
         <span class="play">遊ぶ ▶</span>
       </a>
 
-      <a class="game" href="https://robit-devworks.github.io/mekuritai/?ref=site">
+      <a class="game" data-gc="mekuritai" href="https://robit-devworks.github.io/mekuritai/?ref=site">
         <img src="img/mekuritai.png" alt="">
         <div class="info">
           <p class="name">メクリタイ！</p>
           <p class="desc">天使か死神か。カードを絞ってめくる、完全な運だけのゲーム。ホールで億万長者をめざせ。</p>
           <div class="chips"><span class="chip">運ゲー</span><span class="chip">対戦</span></div>
+          <p class="cnt"></p>
         </div>
         <span class="play">遊ぶ ▶</span>
       </a>
 
-      <a class="game" href="https://robit-devworks.github.io/suwaritai/?ref=site">
+      <a class="game" data-gc="suwaritai" href="https://robit-devworks.github.io/suwaritai/?ref=site">
         <img src="img/suwaritai.png" alt="">
         <div class="info">
           <p class="name">スワリタイ！</p>
           <p class="desc">電車で降りる人を見極めて座れ。善行で徳を積み、カルマに気をつけろ。</p>
           <div class="chips"><span class="chip">バカゲー</span><span class="chip">3D</span></div>
+          <p class="cnt"></p>
         </div>
         <span class="play">遊ぶ ▶</span>
       </a>
 
-      <a class="game" href="https://robit-devworks.github.io/oikoshitai/?ref=site">
+      <a class="game" data-gc="oikoshitai" href="https://robit-devworks.github.io/oikoshitai/?ref=site">
         <img src="img/oikoshitai.png" alt="">
         <div class="info">
           <p class="name">オイコシタイ！</p>
           <p class="desc">夜道で前を歩く人を、怖がらせずに追いこしたい。近すぎても、走ってもダメ。</p>
           <div class="chips"><span class="chip">バカゲー</span><span class="chip">エンディング 19 種類</span></div>
+          <p class="cnt"></p>
         </div>
         <span class="play">遊ぶ ▶</span>
       </a>
 
-      <a class="game" href="https://robit-devworks.github.io/destroy-go-play/?ref=site">
+      <a class="game" data-gc="destroygo" href="https://robit-devworks.github.io/destroy-go-play/?ref=site">
         <img src="img/destroy-go.png" alt="">
         <div class="info">
           <p class="name">デストロイ碁</p>
           <p class="desc">石を取るとド派手に壊れる囲碁。HP を削り合うデストロイルールや、破壊の迷宮も。</p>
           <div class="chips"><span class="chip">囲碁</span><span class="chip">オンライン対戦</span></div>
+          <p class="cnt"></p>
         </div>
         <span class="play">遊ぶ ▶</span>
       </a>
 
-      <a class="game" href="https://games.robit-devworks.com/burafugo/?ref=site">
+      <a class="game" data-gc="burafugo" data-wip href="https://games.robit-devworks.com/burafugo/?ref=site">
+        <span class="wip">調整中</span>
         <img src="img/burafugo.png" alt="">
         <div class="info">
           <p class="name">ブラフ豪</p>
           <p class="desc">大富豪に「1 枚だけ伏せて出せる」を足したカードゲーム。ウソを見ぬけ。</p>
           <div class="chips"><span class="chip">カードゲーム</span><span class="chip">3〜8 人</span></div>
+          <p class="cnt"></p>
         </div>
         <span class="play">遊ぶ ▶</span>
       </a>
@@ -134,7 +166,51 @@
     </div>
   </main>
 
-  <footer>© 2026 ROBIT</footer>
+  <footer><a href="privacy.html">プライバシーポリシー</a>　© 2026 ROBIT</footer>
 </div>
+<script>
+// 訪問者数と、ゲームごとの遊んだ回数・人数（Firebase の stats・ゲームが数える・2026-12-21・本人）
+// p＝遊んだ回数、u＝はじめて遊んだ端末の数（人数）。site はこのサイトの訪問。調整中のゲーム（data-wip）は数も順位も出さず、いちばん後ろ
+(function () {
+  var DB = 'https://destroy-go-default-rtdb.asia-southeast1.firebasedatabase.app/stats', INC = JSON.stringify({ '.sv': { increment: 1 } });
+  var fmt = function (n) { return n.toLocaleString('ja-JP'); };
+  // このサイトの訪問を数える（公開サイトだけ・開発者とテスターの端末は数えない）
+  try {
+    if (location.hostname === 'robit-devworks.com' && localStorage.getItem('skipgc') !== 't' && localStorage.getItem('destroy-go-dev') !== '1' && localStorage.getItem('destroy-go-tester') !== '1') {
+      fetch(DB + '/site/p.json', { method: 'PUT', body: INC }).catch(function () {});
+      if (!localStorage.getItem('robit-played-site')) { localStorage.setItem('robit-played-site', '1'); fetch(DB + '/site/u.json', { method: 'PUT', body: INC }).catch(function () {}); }
+    }
+  } catch (e) {}
+  var grid = document.getElementById('grid'), cards = [].slice.call(grid.querySelectorAll('[data-gc]')), D = null;
+  var KEY = 'robit-site-sort', mode = 'p';
+  try { mode = localStorage.getItem(KEY) === 'u' ? 'u' : 'p'; } catch (e) {}
+  function draw() {
+    if (!D) return;
+    var site = D.site || {};
+    if (typeof site.u === 'number') { var el = document.getElementById('stats'); el.innerHTML = 'これまでの訪問者 <b>' + fmt(site.u) + '</b> 人'; el.hidden = false; }
+    var list = cards.map(function (a, i) {
+      var v = a.hasAttribute('data-wip') ? null : (D[a.dataset.gc] || {})[mode];
+      return { a: a, n: typeof v === 'number' && v >= 0 ? v : -1, i: i };
+    });
+    if (list.filter(function (x) { return x.n > 0; }).length < 1) return;
+    list.sort(function (x, y) { return y.n - x.n || x.i - y.i; });
+    var k = 0;
+    list.forEach(function (x) {
+      grid.appendChild(x.a);
+      var r = x.a.querySelector('.rank'); if (r) r.remove();
+      var c = x.a.querySelector('.cnt');
+      if (x.n < 0) { c.textContent = ''; return; }
+      c.textContent = mode === 'p' ? '▶ ' + fmt(x.n) + ' 回 遊ばれた' : '👤 ' + fmt(x.n) + ' 人が遊んだ';
+      r = document.createElement('span'); r.className = 'rank' + (k < 3 ? ' r' + (k + 1) : ''); r.textContent = (++k) + '位'; x.a.appendChild(r);
+    });
+    var tabs = document.getElementById('sort'); tabs.hidden = false;
+    [].forEach.call(tabs.querySelectorAll('button'), function (b) { b.classList.toggle('on', b.dataset.m === mode); });
+  }
+  [].forEach.call(document.querySelectorAll('#sort button'), function (b) {
+    b.onclick = function () { mode = b.dataset.m; try { localStorage.setItem(KEY, mode); } catch (e) {} draw(); };
+  });
+  fetch(DB + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { D = d || null; draw(); }).catch(function () {});
+})();
+</script>
 </body>
 </html>
