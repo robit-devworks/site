@@ -201,6 +201,16 @@
     }
   } catch (e) {}
   var grid = document.getElementById('grid'), cards = [].slice.call(grid.querySelectorAll('[data-gc]')), D = null;
+  // 数えはじめる前（2026-12-21 より前）の分を足す。GoatCounter のページの訪問数を回数に、人数はスワリタイの「はじめて出発した」の割合（約 2/3）から見こんだ数（2026-12-21・本人と）
+  // スワリタイ：ページ 21,853・はじめて出発 14,630／オイコシタイ：ページ 27,402／デストロイ碁：ページ 1,520
+  var BASE = { suwaritai: { p: 22000, u: 14600 }, oikoshitai: { p: 27400, u: 18000 }, destroygo: { p: 1500, u: 1000 } };
+  function addBase() {
+    if (!D) D = {};
+    Object.keys(BASE).forEach(function (g) {
+      var o = D[g] = D[g] || {};
+      ['p', 'u'].forEach(function (k) { o[k] = (typeof o[k] === 'number' ? o[k] : 0) + BASE[g][k]; });
+    });
+  }
   var KEY = 'robit-site-sort', mode = 'p';
   try { mode = localStorage.getItem(KEY) === 'u' ? 'u' : 'p'; } catch (e) {}
   function draw() {
@@ -233,7 +243,7 @@
   [].forEach.call(document.querySelectorAll('#sort button'), function (b) {
     b.onclick = function () { mode = b.dataset.m; try { localStorage.setItem(KEY, mode); } catch (e) {} draw(); };
   });
-  fetch(DB + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { D = d || null; draw(); }).catch(function () {});
+  fetch(DB + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { D = d || null; addBase(); draw(); }).catch(function () {});
 })();
 </script>
 </body>
