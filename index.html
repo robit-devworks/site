@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROBIT のゲーム</title>
+<meta name="description" content="個人開発者 ROBIT が作ったブラウザゲームの一覧。どれも無料で、スマホでもパソコンでもすぐ遊べます。">
+<meta property="og:title" content="ROBIT のゲーム">
+<meta property="og:description" content="個人開発者 ROBIT が作ったブラウザゲームの一覧。どれも無料で、すぐ遊べます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robit-devworks.com/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #14121f; --card: #221f33; --line: #3a3552; --text: #f2eee6; --sub: #b9b2c9; --gold: #ffd84d; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text); font-family: 'DotGothic16', system-ui, sans-serif; line-height: 1.6;
+    background: var(--bg) radial-gradient(1200px 600px at 50% -200px, #2d2650 0%, transparent 70%) no-repeat;
+    min-height: 100vh;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 16px 48px; }
+  header { text-align: center; margin-bottom: 28px; }
+  .logo { font-size: 44px; letter-spacing: .12em; margin: 0; color: var(--gold); text-shadow: 3px 3px 0 #7a4b00; }
+  .tag { margin: 6px 0 0; color: var(--sub); font-size: 15px; }
+  .free { display: inline-block; margin-top: 14px; padding: 4px 12px; border: 2px solid var(--gold); color: var(--gold); font-size: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .game {
+    display: flex; gap: 14px; align-items: center; text-decoration: none;
+    background: var(--card); border: 2px solid var(--line); padding: 14px; position: relative;
+    box-shadow: 4px 4px 0 #0008; transition: transform .1s, border-color .1s;
+  }
+  .game:hover, .game:focus-visible { transform: translate(-2px, -2px); border-color: var(--gold); outline: none; }
+  .game img { width: 76px; height: 76px; flex: none; image-rendering: pixelated; border-radius: 14px; }
+  .info { min-width: 0; }
+  .name { font-size: 20px; margin: 0; }
+  .desc { margin: 4px 0 6px; font-size: 13px; color: var(--sub); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 11px; padding: 1px 7px; border: 1px solid var(--line); color: var(--sub); }
+  .new { position: absolute; top: -9px; right: 10px; background: var(--gold); color: #3a2400; font-size: 12px; padding: 1px 8px; }
+  .play { margin-left: auto; flex: none; font-size: 14px; color: var(--gold); white-space: nowrap; }
+  h2 { font-size: 20px; margin: 40px 0 12px; border-left: 6px solid var(--gold); padding-left: 10px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a { text-decoration: none; padding: 8px 14px; background: var(--card); border: 2px solid var(--line); font-size: 15px; }
+  .links a:hover { border-color: var(--gold); }
+  .about { color: var(--sub); font-size: 14px; margin: 0 0 12px; }
+  @media (max-width: 520px) { .play { display: none; } .game img { width: 64px; height: 64px; } .name { font-size: 18px; } }
+  footer { margin-top: 48px; text-align: center; color: var(--sub); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="logo">ROBIT</h1>
+    <p class="tag">個人開発のゲームを作っています</p>
+    <span class="free">▶ どれも無料・ブラウザですぐ遊べる</span>
+  </header>
+
+  <main>
+    <div class="grid">
+      <a class="game" href="https://games.robit-devworks.com/keepyuppy/?ref=site">
+        <span class="new">NEW</span>
+        <img src="img/keepyuppy.png" alt="">
+        <div class="info">
+          <p class="name">リフティングの達人</p>
+          <p class="desc">落ちてくるボールをタップしてけり上げる。スイカ、ブーメラン、惑星…と、ボールがどんどん変わる。</p>
+          <div class="chips"><span class="chip">バカゲー</span><span class="chip">ランキング</span></div>
+        </div>
+        <span class="play">遊ぶ ▶</span>
+      </a>
+
+      <a class="game" href="https://robit-devworks.github.io/mekuritai/?ref=site">
+        <img src="img/mekuritai.png" alt="">
+        <div class="info">
+          <p class="name">メクリタイ！</p>
+          <p class="desc">天使か死神か。カードを絞ってめくる、完全な運だけのゲーム。ホールで億万長者をめざせ。</p>
+          <div class="chips"><span class="chip">運ゲー</span><span class="chip">対戦</span></div>
+        </div>
+        <span class="play">遊ぶ ▶</span>
+      </a>
+
+      <a class="game" href="https://robit-devworks.github.io/suwaritai/?ref=site">
+        <img src="img/suwaritai.png" alt="">
+        <div class="info">
+          <p class="name">スワリタイ！</p>
+          <p class="desc">電車で降りる人を見極めて座れ。善行で徳を積み、カルマに気をつけろ。</p>
+          <div class="chips"><span class="chip">バカゲー</span><span class="chip">3D</span></div>
+        </div>
+        <span class="play">遊ぶ ▶</span>
+      </a>
+
+      <a class="game" href="https://robit-devworks.github.io/oikoshitai/?ref=site">
+        <img src="img/oikoshitai.png" alt="">
+        <div class="info">
+          <p class="name">オイコシタイ！</p>
+          <p class="desc">夜道で前を歩く人を、怖がらせずに追いこしたい。近すぎても、走ってもダメ。</p>
+          <div class="chips"><span class="chip">バカゲー</span><span class="chip">エンディング 19 種類</span></div>
+        </div>
+        <span class="play">遊ぶ ▶</span>
+      </a>
+
+      <a class="game" href="https://robit-devworks.github.io/destroy-go-play/?ref=site">
+        <img src="img/destroy-go.png" alt="">
+        <div class="info">
+          <p class="name">デストロイ碁</p>
+          <p class="desc">石を取るとド派手に壊れる囲碁。HP を削り合うデストロイルールや、破壊の迷宮も。</p>
+          <div class="chips"><span class="chip">囲碁</span><span class="chip">オンライン対戦</span></div>
+        </div>
+        <span class="play">遊ぶ ▶</span>
+      </a>
+
+      <a class="game" href="https://robit-devworks.github.io/burafugo/?ref=site">
+        <img src="img/burafugo.png" alt="">
+        <div class="info">
+          <p class="name">ブラフ豪</p>
+          <p class="desc">大富豪に「1 枚だけ伏せて出せる」を足したカードゲーム。ウソを見ぬけ。</p>
+          <div class="chips"><span class="chip">カードゲーム</span><span class="chip">3〜8 人</span></div>
+        </div>
+        <span class="play">遊ぶ ▶</span>
+      </a>
+    </div>
+
+    <h2>ROBIT について</h2>
+    <p class="about">ひとりでゲームを作っている個人開発者です。作っている様子や新しいゲームのお知らせは、X や YouTube で出しています。</p>
+    <div class="links">
+      <a href="https://x.com/ROBITdesuyo">𝕏 @ROBITdesuyo</a>
+      <a href="https://www.youtube.com/@futarigurashi_games">▶ YouTube</a>
+      <a href="https://zenn.dev/robit">✎ 開発記（Zenn）</a>
+    </div>
+  </main>
+
+  <footer>© 2026 ROBIT</footer>
+</div>
+</body>
+</html>
