@@ -57,7 +57,8 @@
   .desc { margin: 4px 0 6px; font-size: 13px; color: var(--sub); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip { font-size: 11px; padding: 1px 7px; border: 1px solid var(--line); color: var(--sub); }
-  .new { position: absolute; top: -9px; right: 10px; background: var(--gold); color: #3a2400; font-size: 12px; padding: 1px 8px; }
+  .tags { position: absolute; top: -9px; right: 10px; display: flex; gap: 4px; }
+  .new { background: var(--gold); color: #3a2400; font-size: 12px; padding: 1px 8px; }
   .play { margin-left: auto; flex: none; font-size: 14px; color: var(--gold); white-space: nowrap; }
   h2 { font-size: 20px; margin: 40px 0 12px; border-left: 6px solid var(--gold); padding-left: 10px; }
   .links { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -68,10 +69,11 @@
   .stats { margin: 12px 0 0; color: var(--sub); font-size: 14px; }
   .stats span { display: inline-block; margin: 0 8px; }
   .stats b { color: var(--gold); font-weight: normal; font-size: 18px; }
-  .sort { flex-wrap: wrap; margin: 0 0 12px; color: var(--sub); font-size: 13px; display: flex; align-items: center; gap: 6px; }
-  .sort button { font: inherit; font-size: 13px; padding: 4px 10px; background: var(--card); color: var(--sub); border: 2px solid var(--line); cursor: pointer; }
+  .sort { flex-wrap: wrap; margin: 0 0 12px; color: var(--sub); font-size: 13px; display: flex; align-items: center; gap: 4px; }
+  .sort button { font: inherit; font-size: 12px; padding: 4px 5px; background: var(--card); color: var(--sub); border: 2px solid var(--line); cursor: pointer; }
   .sort button.on { color: #3a2400; background: var(--gold); border-color: var(--gold); }
-  .wip { position: absolute; top: -9px; right: 10px; background: #6b6680; color: #fff; font-size: 12px; padding: 1px 8px; }
+  .wip { background: #6b6680; color: #fff; font-size: 12px; padding: 1px 8px; }
+  .unrel { background: #a8453c; color: #fff; font-size: 12px; padding: 1px 8px; } /* 未発表（X などでまだ知らせていない・2026-12-22・本人） */
   .game[data-wip] { opacity: .75; }
   .cnt { margin: 6px 0 0; font-size: 12px; color: var(--gold); }
   .cnt:empty { display: none; }
@@ -93,10 +95,10 @@
   </header>
 
   <main>
-    <div class="sort" id="sort" hidden><button data-m="r">🆕 新しい順</button><button data-m="p">🏆 回数順</button><button data-m="u">👤 人数順</button></div>
+    <div class="sort" id="sort" hidden><button data-m="r">🆕 新しい順</button><button data-m="p">🏆 回数順</button><button data-m="u">👤 人数順</button><button data-m="t" hidden>⏱ 時間順</button></div>
     <div class="grid" id="grid">
       <a class="game" data-gc="keepyuppy" data-rel="2026-12-21" href="https://games.robit-devworks.com/keepyuppy/?ref=site">
-        <span class="new">NEW</span>
+        <span class="tags"><span class="new">NEW</span></span>
         <img src="img/keepyuppy.png" alt="">
         <div class="info">
           <p class="name">リフティングの達人</p>
@@ -108,6 +110,7 @@
       </a>
 
       <a class="game" data-gc="mekuritai" data-rel="2026-12-07" href="https://robit-devworks.github.io/mekuritai/?ref=site">
+        <span class="tags"><span class="unrel">未発表</span></span>
         <img src="img/mekuritai.png" alt="">
         <div class="info">
           <p class="name">メクリタイ！</p>
@@ -152,7 +155,7 @@
       </a>
 
       <a class="game" data-gc="burafugo" data-rel="2026-12-13" data-wip href="https://games.robit-devworks.com/burafugo/?ref=site">
-        <span class="wip">調整中</span>
+        <span class="tags"><span class="unrel">未発表</span><span class="wip">調整中</span></span>
         <img src="img/burafugo.png" alt="">
         <div class="info">
           <p class="name">ブラフ豪</p>
@@ -211,8 +214,11 @@
       ['p', 'u'].forEach(function (k) { o[k] = (typeof o[k] === 'number' ? o[k] : 0) + BASE[g][k]; });
     });
   }
+  var TMIN = 20;
+  function avgMin(a) { var o = (D && D[a.dataset.gc]) || {}; return typeof o.tu === 'number' && o.tu >= TMIN && typeof o.m === 'number' ? o.m / o.tu : null; }
+  function fmtMin(v) { if (v < 1) return '1 分未満'; if (v < 10) return (Math.round(v * 10) / 10) + ' 分'; v = Math.round(v); return v < 60 ? v + ' 分' : Math.floor(v / 60) + ' 時間' + (v % 60 ? ' ' + (v % 60) + ' 分' : ''); }
   var KEY = 'robit-site-sort', mode = 'p';
-  try { var m0 = localStorage.getItem(KEY); mode = m0 === 'u' || m0 === 'r' ? m0 : 'p'; } catch (e) {}
+  try { var m0 = localStorage.getItem(KEY); mode = /^[urt]$/.test(m0) ? m0 : 'p'; } catch (e) {}
   function draw() {
     if (!D) return;
     var site = D.site || {};
@@ -232,8 +238,11 @@
       });
       showTabs(); return;
     }
+    // 平均時間順（1 人あたりの平均の分数＝m ÷ tu。どちらも 2026-12-22 から数えた数・今までの分（BASE）は使わない）。遊んだ人が TMIN 人より少ないゲームは出さない・出せるゲームが 2 本より少ないうちはボタンも出さない
+    var tok = cards.filter(function (a) { return avgMin(a) != null; }).length >= 2, tb = document.querySelector('#sort button[data-m="t"]');
+    tb.hidden = !tok; if (mode === 't' && !tok) mode = 'p';
     var list = cards.map(function (a, i) {
-      var v = a.hasAttribute('data-wip') ? null : (D[a.dataset.gc] || {})[mode];
+      var v = a.hasAttribute('data-wip') ? null : mode === 't' ? avgMin(a) : (D[a.dataset.gc] || {})[mode];
       return { a: a, n: typeof v === 'number' && v >= 0 ? v : -1, i: i };
     });
     if (list.filter(function (x) { return x.n > 0; }).length < 1) return;
@@ -244,7 +253,7 @@
       var r = x.a.querySelector('.rank'); if (r) r.remove();
       var c = x.a.querySelector('.cnt');
       if (x.n < 0) { c.textContent = ''; return; }
-      c.textContent = mode === 'p' ? '▶ ' + fmt(x.n) + ' 回 遊ばれた' : '👤 ' + fmt(x.n) + ' 人が遊んだ';
+      c.textContent = mode === 'p' ? '▶ ' + fmt(x.n) + ' 回 遊ばれた' : mode === 't' ? '⏱ 1 人 平均 ' + fmtMin(x.n) : '👤 ' + fmt(x.n) + ' 人が遊んだ';
       r = document.createElement('span'); r.className = 'rank' + (k < 3 ? ' r' + (k + 1) : ''); r.textContent = (++k) + '位'; x.a.appendChild(r);
     });
     showTabs();
