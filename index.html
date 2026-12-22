@@ -68,7 +68,7 @@
   .stats { margin: 12px 0 0; color: var(--sub); font-size: 14px; }
   .stats span { display: inline-block; margin: 0 8px; }
   .stats b { color: var(--gold); font-weight: normal; font-size: 18px; }
-  .sort { margin: 0 0 12px; color: var(--sub); font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  .sort { flex-wrap: wrap; margin: 0 0 12px; color: var(--sub); font-size: 13px; display: flex; align-items: center; gap: 6px; }
   .sort button { font: inherit; font-size: 13px; padding: 4px 10px; background: var(--card); color: var(--sub); border: 2px solid var(--line); cursor: pointer; }
   .sort button.on { color: #3a2400; background: var(--gold); border-color: var(--gold); }
   .wip { position: absolute; top: -9px; right: 10px; background: #6b6680; color: #fff; font-size: 12px; padding: 1px 8px; }
@@ -93,9 +93,9 @@
   </header>
 
   <main>
-    <div class="sort" id="sort" hidden>🏆 人気順　<button data-m="p">遊ばれた回数</button><button data-m="u">遊んだ人数</button></div>
+    <div class="sort" id="sort" hidden><button data-m="r">🆕 新しい順</button><button data-m="p">🏆 回数順</button><button data-m="u">👤 人数順</button></div>
     <div class="grid" id="grid">
-      <a class="game" data-gc="keepyuppy" href="https://games.robit-devworks.com/keepyuppy/?ref=site">
+      <a class="game" data-gc="keepyuppy" data-rel="2026-12-21" href="https://games.robit-devworks.com/keepyuppy/?ref=site">
         <span class="new">NEW</span>
         <img src="img/keepyuppy.png" alt="">
         <div class="info">
@@ -107,7 +107,7 @@
         <span class="play">遊ぶ ▶</span>
       </a>
 
-      <a class="game" data-gc="mekuritai" href="https://robit-devworks.github.io/mekuritai/?ref=site">
+      <a class="game" data-gc="mekuritai" data-rel="2026-12-07" href="https://robit-devworks.github.io/mekuritai/?ref=site">
         <img src="img/mekuritai.png" alt="">
         <div class="info">
           <p class="name">メクリタイ！</p>
@@ -118,7 +118,7 @@
         <span class="play">遊ぶ ▶</span>
       </a>
 
-      <a class="game" data-gc="suwaritai" href="https://robit-devworks.github.io/suwaritai/?ref=site">
+      <a class="game" data-gc="suwaritai" data-rel="2026-11-09" href="https://robit-devworks.github.io/suwaritai/?ref=site">
         <img src="img/suwaritai.png" alt="">
         <div class="info">
           <p class="name">スワリタイ！</p>
@@ -129,7 +129,7 @@
         <span class="play">遊ぶ ▶</span>
       </a>
 
-      <a class="game" data-gc="oikoshitai" href="https://robit-devworks.github.io/oikoshitai/?ref=site">
+      <a class="game" data-gc="oikoshitai" data-rel="2026-11-19" href="https://robit-devworks.github.io/oikoshitai/?ref=site">
         <img src="img/oikoshitai.png" alt="">
         <div class="info">
           <p class="name">オイコシタイ！</p>
@@ -140,7 +140,7 @@
         <span class="play">遊ぶ ▶</span>
       </a>
 
-      <a class="game" data-gc="destroygo" href="https://robit-devworks.github.io/destroy-go-play/?ref=site">
+      <a class="game" data-gc="destroygo" data-rel="2026-10-23" href="https://robit-devworks.github.io/destroy-go-play/?ref=site">
         <img src="img/destroy-go.png" alt="">
         <div class="info">
           <p class="name">デストロイ碁</p>
@@ -151,7 +151,7 @@
         <span class="play">遊ぶ ▶</span>
       </a>
 
-      <a class="game" data-gc="burafugo" data-wip href="https://games.robit-devworks.com/burafugo/?ref=site">
+      <a class="game" data-gc="burafugo" data-rel="2026-12-13" data-wip href="https://games.robit-devworks.com/burafugo/?ref=site">
         <span class="wip">調整中</span>
         <img src="img/burafugo.png" alt="">
         <div class="info">
@@ -212,7 +212,7 @@
     });
   }
   var KEY = 'robit-site-sort', mode = 'p';
-  try { mode = localStorage.getItem(KEY) === 'u' ? 'u' : 'p'; } catch (e) {}
+  try { var m0 = localStorage.getItem(KEY); mode = m0 === 'u' || m0 === 'r' ? m0 : 'p'; } catch (e) {}
   function draw() {
     if (!D) return;
     var site = D.site || {};
@@ -222,6 +222,16 @@
     if (typeof site.u === 'number') parts.push('<span>これまでの訪問者 <b>' + fmt(site.u) + '</b> 人</span>');
     if (tot > 0) parts.push('<span>全ゲームの累計プレイ <b>' + fmt(tot) + '</b> 回</span>');
     if (parts.length) { var el = document.getElementById('stats'); el.innerHTML = parts.join(''); el.hidden = false; }
+    // リリース順（新しい順・data-rel＝はじめて公開した日。Actions の公開の記録から・2026-12-22・本人）。順位は出さない
+    if (mode === 'r') {
+      cards.slice().sort(function (x, y) { return y.dataset.rel < x.dataset.rel ? -1 : y.dataset.rel > x.dataset.rel ? 1 : 0; }).forEach(function (a) {
+        grid.appendChild(a);
+        var r = a.querySelector('.rank'); if (r) r.remove();
+        var d = a.dataset.rel.split('-');
+        a.querySelector('.cnt').textContent = '📅 ' + d[0] + '年' + (+d[1]) + '月' + (+d[2]) + '日 公開';
+      });
+      showTabs(); return;
+    }
     var list = cards.map(function (a, i) {
       var v = a.hasAttribute('data-wip') ? null : (D[a.dataset.gc] || {})[mode];
       return { a: a, n: typeof v === 'number' && v >= 0 ? v : -1, i: i };
@@ -237,13 +247,16 @@
       c.textContent = mode === 'p' ? '▶ ' + fmt(x.n) + ' 回 遊ばれた' : '👤 ' + fmt(x.n) + ' 人が遊んだ';
       r = document.createElement('span'); r.className = 'rank' + (k < 3 ? ' r' + (k + 1) : ''); r.textContent = (++k) + '位'; x.a.appendChild(r);
     });
+    showTabs();
+  }
+  function showTabs() {
     var tabs = document.getElementById('sort'); tabs.hidden = false;
     [].forEach.call(tabs.querySelectorAll('button'), function (b) { b.classList.toggle('on', b.dataset.m === mode); });
   }
   [].forEach.call(document.querySelectorAll('#sort button'), function (b) {
     b.onclick = function () { mode = b.dataset.m; try { localStorage.setItem(KEY, mode); } catch (e) {} draw(); };
   });
-  fetch(DB + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { D = d || null; addBase(); draw(); }).catch(function () {});
+  fetch(DB + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { D = d || null; addBase(); draw(); }).catch(function () { addBase(); draw(); });
 })();
 </script>
 </body>
